@@ -1,0 +1,4 @@
+interface:
+  display_name: "江苏康彩患者问卷报告"
+  short_description: "生成江苏康彩版患者问卷分析Word报告"
+  default_prompt: "Use $jiangsu-kangcai-patient-report to generate a Jiangsu Kangcai patient questionnaire analysis report."
