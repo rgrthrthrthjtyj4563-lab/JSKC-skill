@@ -278,14 +278,16 @@ def render(payload: dict, template_path: Path, output_path: Path) -> None:
     elems = [_clone_paragraph_with_text(obj_template, o) for o in objs]
     _render_block(body, ANCHORS["objectives"], elems)
 
-    # 6. survey_info — three lines
+    # 6. survey_info — one field per line (P0-2: match template layout)
     si = payload.get("survey_info", {})
+    si_template = proto["analysis_paragraph"][0]
     si_lines = [
-        f"调研范围：{si.get('region','')}\t调研对象：服用{si.get('product','')}（{si.get('brand','')}）的患者",
-        f"样本规模：有效样本{si.get('valid_count','')}例\t调研时间：{si.get('survey_period','')}",
+        f"调研范围：{si.get('region','')}",
+        f"调研对象：服用{si.get('product','')}（{si.get('brand','')}）的患者",
+        f"样本规模：有效样本{si.get('valid_count','')}例",
+        f"调研时间：{si.get('survey_period','')}",
         f"调研进程：{si.get('process','')}",
     ]
-    si_template = proto["analysis_paragraph"][0]
     elems = [_clone_paragraph_with_text(si_template, line) for line in si_lines]
     _render_block(body, ANCHORS["survey_info"], elems)
 

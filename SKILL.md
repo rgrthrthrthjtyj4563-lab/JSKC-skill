@@ -37,8 +37,9 @@ CLI 参数 > `report_content.json` > `theme_library.json` 默认值。
 
 ## 主题与权威映射
 
-* 唯一权威主题表：`data/theme_library.json`（从源 Excel `Sheet1!A1:G83` 一次性生成，**不再读取源 Excel**，更不读 `Sheet1 (2)`）
-* 7 个主题、82 条题目、题目顺序按工作表行序
+* 唯一权威主题表：由 `scripts/build_theme_library_from_excel.py` 从客户 Excel 一次性生成
+* 当前版本：**10 个主题、117 道题**，题目顺序按工作表行序
+* 主题扩展：客户更新 Excel 后重跑生成脚本即可，**不需要改代码**
 
 | 主题 | 品牌 | 通用名 | 题数 | 维度 |
 |---|---|---|---|---|
@@ -47,8 +48,11 @@ CLI 参数 > `report_content.json` > `theme_library.json` 默认值。
 | 厄贝沙坦氢氯噻嗪片-价格敏感度调研-患者 | 欣宝维乐 | 厄贝沙坦氢氯噻嗪片 | 10 | 5 |
 | 厄贝沙坦氢氯噻嗪片依从性与用药习惯的调研问卷-患者 | 欣宝维乐 | 厄贝沙坦氢氯噻嗪片 | 10 | 4 |
 | 厄贝沙坦氢氯噻嗪片用药体验与疗效反馈-患者调查问卷 | 欣宝维乐 | 厄贝沙坦氢氯噻嗪片 | 14 | 6 |
+| 厄贝沙坦氢氯噻嗪片对特定疾病领域的调研（原发性高血压）-患者 | 欣宝维乐 | 厄贝沙坦氢氯噻嗪片 | 11 | 6 |
+| 厄贝沙坦氢氯噻嗪片-疾病认知水平-患者 | 欣宝维乐 | 厄贝沙坦氢氯噻嗪片 | 12 | 4 |
 | 补中益气口服液产品满意度调研-患者 | 延诺林 | 补中益气口服液 | 13 | 6 |
 | 补中益气口服液的用药体验与疗效反馈调研问卷-患者 | 延诺林 | 补中益气口服液 | 12 | 5 |
+| 补中益气口服液的价格敏感度调研-患者 | 延诺林 | 补中益气口服液 | 12 | 5 |
 
 匹配规则：
 
@@ -59,16 +63,19 @@ CLI 参数 > `report_content.json` > `theme_library.json` 默认值。
 ## 报告章节结构
 
 ```
-封面（带文本框，仅替换占位符）
+封面（带文本框，仅替换占位符；日期格式 YYYY.MM.DD-MM.DD）
 报告概述
 调研基本信息
-  调研背景与目的
-  核心目的
-  调研范围/对象/样本规模/调研时间/调研进程
+  调研范围
+  调研对象
+  样本规模
+  调研时间（仅年月，如 2026年5月）
+  调研进程
 样本统计与关键分析
   （一）<维度>
-      1.<分析标题>（含原题号）
-      引言 / 四列表格 / 3-4 段分析
+      维度概述段（来自主题库，固定文案）
+      1.<分析标题>（题N）
+      引言 / 四列表格 / 3-4 段分析（仅百分比，禁止人数引用）
 总结
   （一）总体评价 — 核心优势 / 存在不足
   （二）针对性建议
@@ -76,6 +83,17 @@ CLI 参数 > `report_content.json` > `theme_library.json` 默认值。
 ```
 
 报告中**禁止出现**：目录、图表、嵌入对象、重点问题分析、附件、结算表、免责申明。
+
+## 2026-07 P0 整改（客户反馈驱动）
+
+| # | 问题 | 修复 | 位置 |
+|---|---|---|---|
+| 1 | 封面日期格式 | 封面显示 `YYYY.MM.DD-MM.DD` 数据周期 | `build_payload._format_cover_period()` |
+| 2 | 调研信息排版 | 每字段独立一行，调研时间仅年月 `YYYY年M月` | `render_from_template:survey_info` |
+| 3 | 表格分类列 | 第一列表头/标签来自主题库 `category_header` / `category_labels`；评价标准去 `A./B./C./D.` 前缀 | `build_payload:rows` |
+| 4 | 分析段深度 | insights 禁止引用人数（`NNN人/NNN位/NNN名`），仅保留百分比 | `preflight_content:P0-4` |
+| 5 | 维度概述 | 从主模板提取固定文案写入 `theme_library.dimensions[].intro` | `build_payload:dimensions` |
+| 6 | 总结建议 | 内容质量由 AI 负责（契约层约束），模板一致性由结构保证 | `content-contract` |
 
 ## 内容契约（关键长度规则）
 
@@ -205,6 +223,13 @@ python3 -m unittest discover -s tests -v
 
 ## 维护说明
 
-* 主题表变动：把新的源 Excel `Sheet1!A1:Gxx` 喂给 `scripts/load_theme_library.py`，重生成 `data/theme_library.json`，更新 `MANIFEST.sha256`
-* 主模板换版：用新主模板覆盖 `assets/source/master-reference.docx`，重跑 `scripts/build_template_from_master.py`，重生成 `assets/templates/manifest.json`
-* 内容契约变动：同步更新 `scripts/preflight_content.py` + `references/content-contract.md` + `tests/`，再跑单测
+* **主题表变动**：更新客户 Excel `【江苏康彩模板】固定主题-维度-分析表.xlsx`，然后：
+  ```bash
+  python3 scripts/build_theme_library_from_excel.py \
+    "【江苏康彩模板】固定主题-维度-分析表.xlsx" \
+    --output data/theme_library.json \
+    --old-lib data/theme_library.json
+  ```
+  此命令自动迁移已有 `category_header/category_labels`。重跑 `MANIFEST.sha256` 更新。
+* **主模板换版**：用新主模板覆盖 `assets/source/master-reference.docx`，重跑 `scripts/build_template_from_master.py`，重生成 `assets/templates/manifest.json`
+* **内容契约变动**：同步更新 `scripts/preflight_content.py` + `references/content-contract.md` + `tests/`，再跑单测

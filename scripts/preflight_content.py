@@ -437,33 +437,67 @@ def run_preflight(content: dict, questionnaire: dict, theme: dict) -> dict:
         errs += _check_banned(block.get("intro", ""), f"question_analysis.{ref}.intro")
 
         labels = block.get("category_labels") or []
+        # P1: theme_library-driven category labels (customer feedback #3)
+        tq = next((q for q in theme["questions"] if q["question_ref"] == ref), None)
+        lib_labels = tq.get("category_labels") if tq else None
         expected_n = len(b["options"]) if b else None
+
         if expected_n is None:
             # binding missing — we already recorded a binding error
             pass
-        elif not isinstance(labels, list) or len(labels) != expected_n:
-            errs.append(_err(
-                f"question_analysis.{ref}.category_labels",
-                f"len={len(labels) if isinstance(labels, list) else labels}",
-                f"数量必须等于选项数 {expected_n}",
-                "调整分类标签数量",
-            ))
+        elif lib_labels:
+            # Theme library has authoritative labels — AI is NOT required to provide them
+            if not isinstance(labels, list) or len(labels) == 0:
+                # AI didn't provide labels — OK, theme library covers it
+                pass
+            elif len(labels) != expected_n:
+                warns.append(_err(
+                    f"question_analysis.{ref}.category_labels",
+                    f"len={len(labels)}",
+                    f"主题库已提供 {expected_n} 个标签，AI 提供的数量不一致（已忽略，使用主题库）",
+                    "删除 AI 的 category_labels 或对齐主题库",
+                    severity="warning",
+                ))
+            elif labels != lib_labels:
+                warns.append(_err(
+                    f"question_analysis.{ref}.category_labels",
+                    f"AI={labels[:3]}...",
+                    f"与主题库不一致（已忽略，使用主题库）",
+                    "删除 AI 的 category_labels 或对齐主题库",
+                    severity="warning",
+                ))
         else:
-            seen = set()
-            for j, lab in enumerate(labels):
-                n = _char_len(lab)
-                if n < RULES["category_label"][0] or n > RULES["category_label"][1]:
-                    errs.append(_err(
-                        f"question_analysis.{ref}.category_labels[{j}]", lab,
-                        f"字数 {RULES['category_label'][0]}-{RULES['category_label'][1]}",
-                        "调整标签长度",
-                    ))
-                if lab in seen:
-                    errs.append(_err(
-                        f"question_analysis.{ref}.category_labels[{j}]", lab,
-                        "分类标签必须唯一", "重命名重复标签",
-                    ))
-                seen.add(lab)
+            # Theme library missing — fallback to AI, validate as before
+            warns.append(_err(
+                f"question_analysis.{ref}.category_labels",
+                "主题库缺失 category_labels",
+                "正在使用 AI 提供的分类标签（非权威源）",
+                "补充 data/theme_library.json 中该题的 category_labels",
+                severity="warning",
+            ))
+            if not isinstance(labels, list) or len(labels) != expected_n:
+                errs.append(_err(
+                    f"question_analysis.{ref}.category_labels",
+                    f"len={len(labels) if isinstance(labels, list) else labels}",
+                    f"数量必须等于选项数 {expected_n}（主题库缺失，AI 必须提供）",
+                    "调整分类标签数量或补充主题库",
+                ))
+            else:
+                seen = set()
+                for j, lab in enumerate(labels):
+                    n = _char_len(lab)
+                    if n < RULES["category_label"][0] or n > RULES["category_label"][1]:
+                        errs.append(_err(
+                            f"question_analysis.{ref}.category_labels[{j}]", lab,
+                            f"字数 {RULES['category_label'][0]}-{RULES['category_label'][1]}",
+                            "调整标签长度",
+                        ))
+                    if lab in seen:
+                        errs.append(_err(
+                            f"question_analysis.{ref}.category_labels[{j}]", lab,
+                            "分类标签必须唯一", "重命名重复标签",
+                        ))
+                    seen.add(lab)
 
         insights = block.get("insights") or []
         if not isinstance(insights, list) or not (INSIGHTS_RANGE[0] <= len(insights) <= INSIGHTS_RANGE[1]):
@@ -476,10 +510,19 @@ def run_preflight(content: dict, questionnaire: dict, theme: dict) -> dict:
         elif b is not None:
             data_paras = 0
             for j, ins in enumerate(insights):
-                errs += _check_length(ins, "insight", f"question_analysis.{ref}.insights[{j}]")
-                errs += _check_banned(ins, f"question_analysis.{ref}.insights[{j}]")
-                _check_repeated_filler(ins, f"question_analysis.{ref}.insights[{j}]", errs)
-                errs += _validate_citations(ins, b, f"question_analysis.{ref}.insights[{j}]")
+                where = f"question_analysis.{ref}.insights[{j}]"
+                errs += _check_length(ins, "insight", where)
+                errs += _check_banned(ins, where)
+                _check_repeated_filler(ins, where, errs)
+                errs += _validate_citations(ins, b, where)
+                # P0-4: ban explicit count references in insights (customer feedback #4)
+                # "只显示问卷占比，无需显示样本量数据"
+                for cm in COUNT_RE.finditer(ins or ""):
+                    errs.append(_err(
+                        where, cm.group(0),
+                        "单题分析段禁止引用人数（NNN人/NNN位/NNN名），只保留百分比和概括量化词",
+                        "移除人数引用，改用百分比或'近七成/超过六成'等概括表达",
+                    ))
                 if _has_data_token(ins):
                     data_paras += 1
             if data_paras < INSIGHTS_WITH_DATA_MIN:

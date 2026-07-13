@@ -24,7 +24,7 @@ from parse_questionnaire import parse_sheet, _to_pct  # noqa: E402
 from load_theme_library import load_library, find_theme, normalize_theme  # noqa: E402
 from parse_report_content import load as load_content  # noqa: E402
 from preflight_content import run_preflight  # noqa: E402
-from build_payload import build as build_payload  # noqa: E402
+from build_payload import build as build_payload, _format_cover_period, _format_survey_month, _clean_criteria  # noqa: E402
 from question_binding import bind, text_match_kind, normalize_text  # noqa: E402
 from template_preflight import run as run_template_preflight  # noqa: E402
 from render_from_template import render  # noqa: E402
@@ -52,8 +52,8 @@ class ThemeLibraryTests(unittest.TestCase):
         self.lib = load_library(THEME_LIB)
 
     def test_theme_and_question_totals(self):
-        self.assertEqual(self.lib["theme_count"], 7)
-        self.assertEqual(self.lib["question_total"], 82)
+        self.assertEqual(self.lib["theme_count"], 10)
+        self.assertEqual(self.lib["question_total"], 117)
 
     def test_satisfaction_shape(self):
         t = find_theme(self.lib, "厄贝沙坦氢氯噻嗪片产品满意度调研 （患者版）")
@@ -257,13 +257,14 @@ class PreflightTests(unittest.TestCase):
 
     def test_question_type_warning_when_unset(self):
         """After P2-5 upgrade: all 82 questions are now 'single'.
-        No question_type warnings should appear."""
+        No question_type warnings should appear. P1 category-label migration
+        warnings (12 for master fixture) are expected and non-blocking."""
         content = json.loads((FIX / "master-content.json").read_text(encoding="utf-8"))
         quest = parse_sheet(FIX / "master-questionnaire.xlsx")
         theme = find_theme(self.lib, content["meta"]["theme"])
         r = run_preflight(content, quest, theme)
-        # All questions labeled 'single' → no warnings, no errors
-        self.assertEqual(r["warning_count"], 0)
+        # 12 warnings from P1: AI category_labels differ from theme library (expected, non-blocking)
+        self.assertEqual(r["warning_count"], 12)
         self.assertTrue(r["passed"])
 
     def test_question_type_single_enforces_sum(self):
@@ -414,6 +415,330 @@ class StructureTests(unittest.TestCase):
         d = Document(str(TEMPLATE))
         self.assertEqual(len(d.element.body.findall('.//' + qn('c:chart'))), 0)
         self.assertEqual(len(d.element.body.findall('.//' + qn('w:object'))), 0)
+
+
+# ---------------------------------------------------------------------------
+# P0 regression: theme library from Excel (10 themes, 117 questions)
+# ---------------------------------------------------------------------------
+class ExcelThemeLibraryTests(unittest.TestCase):
+    def setUp(self):
+        self.lib = load_library(THEME_LIB)
+
+    def test_10_themes_117_questions(self):
+        self.assertEqual(self.lib["theme_count"], 10)
+        self.assertEqual(self.lib["question_total"], 117)
+
+    def test_new_themes_exist(self):
+        """The 3 new themes (110) from the latest Excel must be findable."""
+        new_themes = [
+            "厄贝沙坦氢氯噻嗪片-疾病认知水平-患者",
+            "厄贝沙坦氢氯噻嗪片对特定疾病领域的调研（原发性高血压）-患者",
+            "补中益气口服液的价格敏感度调研-患者",
+        ]
+        for name in new_themes:
+            t = find_theme(self.lib, name)
+            self.assertEqual(t["theme"], name)
+            self.assertGreater(len(t["questions"]), 0)
+            self.assertGreater(len(t["dimensions"]), 0)
+
+    def test_all_dimensions_have_intros(self):
+        """Every dimension across all 10 themes must have a non-empty intro."""
+        for t in self.lib["themes"]:
+            for dim in t["dimensions"]:
+                self.assertIn("intro", dim, f"{t['theme']} dim missing intro")
+                self.assertGreater(len(dim["intro"]), 20,
+                                   f"{t['theme']}/{dim['dimension_id']} intro too short: {dim['intro'][:30]}")
+
+    def test_category_patches_preserved_after_rebuild(self):
+        """Theme 1 still has category_header/labels after Excel rebuild + migration."""
+        t = find_theme(self.lib, "厄贝沙坦氢氯噻嗪片产品满意度调研 （患者版）")
+        for q in t["questions"]:
+            self.assertIn("category_header", q, f"{q['question_ref']} missing category_header")
+            self.assertIn("category_labels", q, f"{q['question_ref']} missing category_labels")
+            self.assertEqual(len(q["category_labels"]), 4,
+                             f"{q['question_ref']} should have 4 labels")
+
+    def test_question_refs_are_q01_q02_format(self):
+        """question_ref must be q01/q02 by display order, not raw source_number."""
+        t = find_theme(self.lib, "厄贝沙坦氢氯噻嗪片用药体验与疗效反馈-患者调查问卷")
+        refs = [q["question_ref"] for q in t["questions"]]
+        self.assertEqual(refs[0], "q01")
+        self.assertEqual(refs[-1], f"q{len(t['questions']):02d}")
+
+    def test_source_number_matches_excel(self):
+        """source_question_number must match Excel 题号 (not display order)."""
+        t = find_theme(self.lib, "厄贝沙坦氢氯噻嗪片产品满意度调研 （患者版）")
+        # Satisfaction theme: Excel rows are 1,2,11,3,4,7,10,12,5,6,8,9
+        # Display order is 1..12, source_numbers differ
+        src_nums = [q["source_question_number"] for q in t["questions"]]
+        self.assertEqual(src_nums, [1, 2, 11, 3, 4, 7, 10, 12, 5, 6, 8, 9])
+
+    def test_old_theme_e2e_still_works(self):
+        """Verify satisfaction theme pipeline still passes with new library."""
+        import copy, tempfile
+        content = json.loads((FIX / "master-content.json").read_text(encoding="utf-8"))
+        quest = parse_sheet(FIX / "master-questionnaire.xlsx")
+        theme = find_theme(self.lib, "厄贝沙坦氢氯噻嗪片产品满意度调研 （患者版）")
+        result = run_preflight(content, quest, theme)
+        self.assertTrue(result["passed"], f"Preflight failed: {result['errors'][:3]}")
+
+
+# ---------------------------------------------------------------------------
+class DateFormatterTests(unittest.TestCase):
+    def test_cover_period_standard(self):
+        self.assertEqual(
+            _format_cover_period("2026年04月01日-04月30日"),
+            "2026.04.01-04.30",
+        )
+
+    def test_cover_period_single_digit_month_day(self):
+        self.assertEqual(
+            _format_cover_period("2026年5月1日-5月31日"),
+            "2026.05.01-05.31",
+        )
+
+    def test_cover_period_dash(self):
+        self.assertEqual(
+            _format_cover_period("2026年05月01日—05月31日"),
+            "2026.05.01-05.31",
+        )
+
+    def test_cover_period_empty(self):
+        self.assertEqual(_format_cover_period(""), "")
+
+    def test_cover_period_unrecognised(self):
+        self.assertEqual(
+            _format_cover_period("2026年春季"),
+            "2026年春季",
+        )
+
+    def test_survey_month_standard(self):
+        self.assertEqual(
+            _format_survey_month("2026年04月01日-04月30日"),
+            "2026年4月",
+        )
+
+    def test_survey_month_single_digit(self):
+        self.assertEqual(
+            _format_survey_month("2026年12月01日-12月31日"),
+            "2026年12月",
+        )
+
+    def test_survey_month_empty(self):
+        self.assertEqual(_format_survey_month(""), "")
+
+
+# ---------------------------------------------------------------------------
+# P0 regression: criteria cleanup
+# ---------------------------------------------------------------------------
+class CriteriaCleanupTests(unittest.TestCase):
+    def test_strips_A_prefix(self):
+        self.assertEqual(
+            _clean_criteria("A.短时间内就能感受到血压下降"),
+            "短时间内就能感受到血压下降",
+        )
+
+    def test_strips_B_prefix(self):
+        self.assertEqual(
+            _clean_criteria("B.全天血压波动小，基本稳定"),
+            "全天血压波动小，基本稳定",
+        )
+
+    def test_strips_C_prefix(self):
+        self.assertEqual(
+            _clean_criteria("C.偶有波动但可接受"),
+            "偶有波动但可接受",
+        )
+
+    def test_strips_D_prefix(self):
+        self.assertEqual(
+            _clean_criteria("D.血压波动较大，难以稳定"),
+            "血压波动较大，难以稳定",
+        )
+
+    def test_no_prefix_unchanged(self):
+        self.assertEqual(
+            _clean_criteria("价格实惠无负担"),
+            "价格实惠无负担",
+        )
+
+    def test_empty_unchanged(self):
+        self.assertEqual(_clean_criteria(""), "")
+
+    def test_prefix_with_extra_whitespace(self):
+        self.assertEqual(
+            _clean_criteria("A.  短时间内就能感受到血压下降"),
+            "短时间内就能感受到血压下降",
+        )
+
+
+# ---------------------------------------------------------------------------
+# P1 regression: theme library now carries dimension intros + category data
+# ---------------------------------------------------------------------------
+class ThemeLibraryP0ExtrasTests(unittest.TestCase):
+    def setUp(self):
+        self.lib = load_library(THEME_LIB)
+
+    def test_satisfaction_theme_has_dimension_intros(self):
+        """Theme 1 (satisfaction) must have intros from master-reference.docx."""
+        t = find_theme(self.lib, "厄贝沙坦氢氯噻嗪片产品满意度调研 （患者版）")
+        for dim in t["dimensions"]:
+            self.assertIn("intro", dim)
+            self.assertGreater(len(dim.get("intro", "")), 50,
+                               f"dim {dim['dimension_id']} intro too short")
+
+    def test_all_themes_have_dimension_intros(self):
+        """All 10 themes now have dimension intros from Excel 维度描述 column."""
+        for theme_name in [t["theme"] for t in self.lib["themes"]]:
+            t = find_theme(self.lib, theme_name)
+            for dim in t["dimensions"]:
+                self.assertIn("intro", dim,
+                              f"{theme_name} / {dim['dimension_id']} missing intro")
+                self.assertGreater(len(dim.get("intro", "")), 20,
+                                   f"{theme_name} / {dim['dimension_id']} intro too short")
+
+    def test_satisfaction_questions_have_category_header_and_labels(self):
+        t = find_theme(self.lib, "厄贝沙坦氢氯噻嗪片产品满意度调研 （患者版）")
+        for q in t["questions"]:
+            self.assertIn("category_header", q,
+                          f"{q['question_ref']} missing category_header")
+            self.assertGreater(len(q.get("category_header", "")), 0,
+                               f"{q['question_ref']} category_header empty")
+            self.assertIn("category_labels", q,
+                          f"{q['question_ref']} missing category_labels")
+            self.assertEqual(len(q.get("category_labels", [])), 4,
+                             f"{q['question_ref']} needs 4 labels, got {len(q.get('category_labels',[]))}")
+
+    def test_category_header_vary_per_question(self):
+        """Each question has its own category header (not a single generic label)."""
+        t = find_theme(self.lib, "厄贝沙坦氢氯噻嗪片产品满意度调研 （患者版）")
+        headers = [q["category_header"] for q in t["questions"]]
+        unique = set(headers)
+        self.assertGreater(len(unique), 1, "All questions share the same header — expected varied")
+
+
+# ---------------------------------------------------------------------------
+# P1 regression: category_labels migration — AI not required when lib has them
+# ---------------------------------------------------------------------------
+class CategoryLabelsMigrationTests(unittest.TestCase):
+    def setUp(self):
+        self.lib = load_library(THEME_LIB)
+        self.theme = find_theme(self.lib, "厄贝沙坦氢氯噻嗪片产品满意度调研 （患者版）")
+
+    def test_no_category_labels_in_content_passes_when_lib_has_them(self):
+        """Theme 1 has category_labels in library → AI can omit them entirely."""
+        content = json.loads((FIX / "master-content.json").read_text(encoding="utf-8"))
+        for ref in list(content["question_analysis"].keys()):
+            if "category_labels" in content["question_analysis"][ref]:
+                del content["question_analysis"][ref]["category_labels"]
+        quest = parse_sheet(FIX / "master-questionnaire.xlsx")
+        result = run_preflight(content, quest, self.theme)
+        self.assertTrue(result["passed"],
+                        f"Expected pass without category_labels, got errors: {result['errors']}")
+
+    def test_ai_labels_different_from_lib_produces_warning_not_error(self):
+        """AI provides different labels → warning, not error; preflight still passes."""
+        content = json.loads((FIX / "master-content.json").read_text(encoding="utf-8"))
+        content["question_analysis"]["q01"]["category_labels"] = ["很快", "还行", "很慢", "无感"]
+        quest = parse_sheet(FIX / "master-questionnaire.xlsx")
+        result = run_preflight(content, quest, self.theme)
+        self.assertTrue(result["passed"],
+                        f"Expected pass even with mismatched labels, got errors: {result['errors']}")
+        self.assertGreater(result["warning_count"], 0,
+                           "Expected at least 1 warning for mismatched labels")
+
+    def test_ai_labels_matching_lib_passes_clean(self):
+        """AI provides labels identical to library → pass, no warnings about labels."""
+        content = json.loads((FIX / "master-content.json").read_text(encoding="utf-8"))
+        # Set labels to match library
+        t = find_theme(self.lib, "厄贝沙坦氢氯噻嗪片产品满意度调研 （患者版）")
+        for q in t["questions"]:
+            content["question_analysis"][q["question_ref"]]["category_labels"] = q["category_labels"]
+        quest = parse_sheet(FIX / "master-questionnaire.xlsx")
+        result = run_preflight(content, quest, self.theme)
+        self.assertTrue(result["passed"],
+                        f"Expected pass with matching labels, got errors: {result['errors']}")
+        label_warnings = [w for w in result["warnings"] if "category_labels" in w.get("location", "")]
+        self.assertEqual(len(label_warnings), 0,
+                         f"Expected 0 label warnings, got: {label_warnings}")
+
+
+# ---------------------------------------------------------------------------
+# P0 regression: count ban in insights
+# ---------------------------------------------------------------------------
+class InsightsCountBanTests(unittest.TestCase):
+    def setUp(self):
+        self.content = json.loads((FIX / "master-content.json").read_text(encoding="utf-8"))
+        quest = parse_sheet(FIX / "master-questionnaire.xlsx")
+        self.questionnaire = quest
+        self.theme = find_theme(load_library(THEME_LIB),
+                                "厄贝沙坦氢氯噻嗪片产品满意度调研 （患者版）")
+
+    def test_insight_with_count_reference_rejected(self):
+        """An insight containing '669人' must be rejected."""
+        # Tamper a valid insight
+        self.content["question_analysis"]["q01"]["insights"][0] = \
+            "调研显示，669人认为起效快，占比35.99%，整体表现良好。"
+        result = run_preflight(self.content, self.questionnaire, self.theme)
+        self.assertFalse(result["passed"], "Expected preflight to reject count in insight")
+        self.assertTrue(
+            any("禁止引用人数" in e.get("expected", "") for e in result["errors"]),
+            f"No count-ban error found in: {result['errors']}",
+        )
+
+    def test_insight_without_count_passes(self):
+        """An insight with only percentages should pass."""
+        self.content["question_analysis"]["q01"]["insights"][0] = \
+            "调研结果显示，35.99%患者认为起效速度较快且能在短时间内感受到血压下降，34.97%认为符合预期，近七成整体认可起效表现良好。"
+        result = run_preflight(self.content, self.questionnaire, self.theme)
+        self.assertTrue(result["passed"], result.get("errors", []))
+
+
+# ---------------------------------------------------------------------------
+# P0 regression: cover period in payload
+# ---------------------------------------------------------------------------
+class CoverPeriodPayloadTests(unittest.TestCase):
+    def test_cover_period_is_formatted(self):
+        content = json.loads((FIX / "master-content.json").read_text(encoding="utf-8"))
+        quest = parse_sheet(FIX / "master-questionnaire.xlsx")
+        theme = find_theme(load_library(THEME_LIB),
+                           "厄贝沙坦氢氯噻嗪片产品满意度调研 （患者版）")
+        payload = build_payload(content, quest, theme)
+        self.assertEqual(payload["cover"]["period"], "2026.04.01-04.30")
+        self.assertEqual(payload["survey_info"]["survey_period"], "2026年4月")
+
+    def test_criteria_cleaned_in_payload(self):
+        content = json.loads((FIX / "master-content.json").read_text(encoding="utf-8"))
+        quest = parse_sheet(FIX / "master-questionnaire.xlsx")
+        theme = find_theme(load_library(THEME_LIB),
+                           "厄贝沙坦氢氯噻嗪片产品满意度调研 （患者版）")
+        payload = build_payload(content, quest, theme)
+        # Check first question's first row criteria
+        q1 = payload["dimensions"][0]["questions"][0]
+        first_criteria = q1["rows"][0]["criteria"]
+        self.assertFalse(
+            first_criteria.startswith(("A.", "B.", "C.", "D.")),
+            f"Criteria not cleaned: {first_criteria!r}",
+        )
+
+    def test_dimension_intro_from_library(self):
+        content = json.loads((FIX / "master-content.json").read_text(encoding="utf-8"))
+        quest = parse_sheet(FIX / "master-questionnaire.xlsx")
+        theme = find_theme(load_library(THEME_LIB),
+                           "厄贝沙坦氢氯噻嗪片产品满意度调研 （患者版）")
+        payload = build_payload(content, quest, theme)
+        dim1 = payload["dimensions"][0]
+        self.assertGreater(len(dim1.get("intro", "")), 50,
+                           "Dimension intro not populated from theme library")
+
+    def test_category_header_in_payload(self):
+        content = json.loads((FIX / "master-content.json").read_text(encoding="utf-8"))
+        quest = parse_sheet(FIX / "master-questionnaire.xlsx")
+        theme = find_theme(load_library(THEME_LIB),
+                           "厄贝沙坦氢氯噻嗪片产品满意度调研 （患者版）")
+        payload = build_payload(content, quest, theme)
+        q1 = payload["dimensions"][0]["questions"][0]
+        self.assertEqual(q1["table_header"][0], "起效等级")
 
 
 if __name__ == "__main__":

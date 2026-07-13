@@ -2,6 +2,20 @@
 
 调用方（AI Agent 或人工编辑器）准备的输入。本文件不允许包含题号、题干、维度、选项、人数、百分比等结构性数据；这些都来自 `theme_library.json` 与问卷 xlsx。AI 只负责**解释性文案**。
 
+## 优先级：主题库 > AI 输入
+
+以下字段在渲染时**优先使用 `data/theme_library.json`**，AI 提供的值仅作 fallback：
+
+| 字段 | 主题库路径 | AI fallback（已降级） |
+|---|---|---|
+| 维度概述 | `dimensions[].intro`（来自 Excel `维度描述`） | 无（固定由主题库驱动，P0-5） |
+| 表格第一列表头 | `questions[].category_header` | 通用 `"分类"`（主题库缺失时） |
+| 表格第一列标签 | `questions[].category_labels` | AI 提供的 `category_labels`（仅主题库缺失时 fallback，并输出 warning） |
+
+**P2 迁移计划**：`category_labels` 当前允许存在于 `report_content.json` 中作为兼容字段，但不再作为有效输入。后续版本将移除该字段。
+
+**主题库生成**：`data/theme_library.json` 由 `scripts/build_theme_library_from_excel.py` 从客户 Excel 一次性生成。客户新增主题/维度/题目时，更新 Excel 后重跑脚本即可。
+
 ## 顶层 schema
 
 ```jsonc
@@ -45,12 +59,12 @@
 
 ## 数据真实性
 
-`question_analysis[ref].insights[*]` 中的所有数字必须满足下面之一：
+`question_analysis[ref].insights[*]` 中的数字必须满足：
 
 | 类别 | 规则 |
 |---|---|
 | 百分比 `xx.xx%` | 必须等于某选项 pct 或选项 pct 的子集合合计（±0.11%） |
-| 人数 `NNN人` / `NNN位` / `NNN名` | 必须等于某选项 count 或选项 count 的子集合合计 |
+| ~~人数 `NNN人` / `NNN位` / `NNN名`~~ | **P0-4 起禁止在 insights 中引用！** 客户要求只显示占比，不显示样本量数据。preflight 直接报错。 |
 | 概括量化词 | "近七成、超过六成、约半数、过半、多数、少数" 等被白名单接受 |
 
 例外：

@@ -1,11 +1,10 @@
 {
   "$schema_version": "1.0.0",
-  "source_workbook": "【江苏康彩模板】固定主题-维度-分析表.xlsx",
-  "source_sha256": "6cf972ffdd3c3b4ca8a0f382537f794001658137d8abdeab833ae5cd9cde75ae",
+  "source_workbook": "774ed79a41d73ab7.xlsx",
+  "source_sha256": "87aad24bf6f4983064753f7dd0ffbab19f63e8484961c31c9d00f4bb3af53318",
   "source_sheet": "Sheet1",
-  "source_range": "A1:G83",
-  "theme_count": 7,
-  "question_total": 82,
+  "theme_count": 10,
+  "question_total": 117,
   "service_provider_default": "江苏康彩生物科技有限公司",
   "themes": [
     {
@@ -17,6 +16,7 @@
         {
           "dimension_id": "（一）",
           "dimension_name": "疗效表现分析",
+          "intro": "疗效是高血压患者评价降压药物的核心依据，本维度从起效速度、短期血压控制稳定性及长期疗效持续性三方面展开分析，全面反映厄贝沙坦氢氯噻嗪片在真实临床场景中的降压效果与维持能力，是判断产品核心治疗价值的关键指标，也直接影响患者治疗信心与长期用药选择。",
           "question_refs": [
             "q01",
             "q02",
@@ -26,6 +26,7 @@
         {
           "dimension_id": "（二）",
           "dimension_name": "安全耐受性分析",
+          "intro": "药物安全性与耐受性是长期慢病治疗的重要前提，本维度围绕不良反应发生情况、不适程度及患者心理顾虑展开分析，既能体现产品临床使用风险，也能反映患者对药物安全性的主观感知，对评估用药依从性与治疗持续性具有重要参考意义。",
           "question_refs": [
             "q04"
           ]
@@ -33,6 +34,7 @@
         {
           "dimension_id": "（三）",
           "dimension_name": "用药便捷与基础体验分析",
+          "intro": "用药便捷性与药品基础体验直接关系患者日常服药行为，本维度从服药频率适配性、说明书易懂性、外观辨识度及有效期合理性进行分析，聚焦患者实际使用中的细节感受，是影响用药规范性、记忆性及储存便利性的重要因素。",
           "question_refs": [
             "q05",
             "q06",
@@ -43,6 +45,7 @@
         {
           "dimension_id": "（四）",
           "dimension_name": "经济与购药体验分析",
+          "intro": "经济负担与购药便利性是高血压患者长期用药的重要保障，本维度针对药品价格接受度、长期经济压力及购买渠道可及性开展分析，既体现产品市场普惠性，也反映区域流通与供应水平，是影响患者持续购药与治疗连贯性的现实因素。",
           "question_refs": [
             "q09",
             "q10"
@@ -51,6 +54,7 @@
         {
           "dimension_id": "（五）",
           "dimension_name": "生活质量改善分析",
+          "intro": "降压治疗的最终目标之一是改善患者整体生活质量，本维度围绕用药后睡眠、活动能力及情绪状态等变化进行评价，从疾病影响层面反映药物综合获益，突破单纯血压数值评价，更贴合患者真实健康体验与治疗获得感。",
           "question_refs": [
             "q11"
           ]
@@ -58,6 +62,7 @@
         {
           "dimension_id": "（六）",
           "dimension_name": "品牌认可度分析",
+          "intro": "品牌信任度是患者选择药物、建立治疗依赖的重要心理基础，本维度通过患者对品牌的信任程度与认知情况进行分析，反映产品在区域市场中的品牌影响力与患者心智占位，同时也为后续品牌传播与患者教育工作提供方向参考。",
           "question_refs": [
             "q12"
           ]
@@ -73,7 +78,14 @@
           "dimension_name": "疗效表现分析",
           "analysis_title": "药品起效速度（题目1）",
           "excel_row": 2,
-          "question_type": "single"
+          "question_type": "single",
+          "category_header": "起效等级",
+          "category_labels": [
+            "较快",
+            "中等",
+            "较慢",
+            "迟缓"
+          ]
         },
         {
           "source_question_number": 2,
@@ -84,7 +96,14 @@
           "dimension_name": "疗效表现分析",
           "analysis_title": "服药后血压稳定性（题目2）",
           "excel_row": 3,
-          "question_type": "single"
+          "question_type": "single",
+          "category_header": "稳定性等级",
+          "category_labels": [
+            "稳定",
+            "较稳定",
+            "不稳定",
+            "待评估"
+          ]
         },
         {
           "source_question_number": 11,
@@ -95,7 +114,14 @@
           "dimension_name": "疗效表现分析",
           "analysis_title": "长期服药疗效稳定性（题目11）",
           "excel_row": 4,
-          "question_type": "single"
+          "question_type": "single",
+          "category_header": "长期稳定性等级",
+          "category_labels": [
+            "稳定",
+            "基本稳定",
+            "不太稳定",
+            "无法评估"
+          ]
         },
         {
           "source_question_number": 3,
@@ -106,7 +132,14 @@
           "dimension_name": "安全耐受性分析",
           "analysis_title": "用药安全性及不良反应（题目3）",
           "excel_row": 5,
-          "question_type": "single"
+          "question_type": "single",
+          "category_header": "安全性等级",
+          "category_labels": [
+            "安全",
+            "基本安全",
+            "一般",
+            "待评估"
+          ]
         },
         {
           "source_question_number": 4,
@@ -117,7 +150,14 @@
           "dimension_name": "用药便捷与基础体验分析",
           "analysis_title": "服药频率满意度（题目4）",
           "excel_row": 6,
-          "question_type": "single"
+          "question_type": "single",
+          "category_header": "满意度等级",
+          "category_labels": [
+            "满意",
+            "基本满意",
+            "一般",
+            "不满意"
+          ]
         },
         {
           "source_question_number": 7,
@@ -128,7 +168,14 @@
           "dimension_name": "用药便捷与基础体验分析",
           "analysis_title": "药品说明清晰度（题目7）",
           "excel_row": 7,
-          "question_type": "single"
+          "question_type": "single",
+          "category_header": "清晰度等级",
+          "category_labels": [
+            "清晰",
+            "较清晰",
+            "一般",
+            "不清晰"
+          ]
         },
         {
           "source_question_number": 10,
@@ -139,7 +186,14 @@
           "dimension_name": "用药便捷与基础体验分析",
           "analysis_title": "药品外观辨识度（题目10）",
           "excel_row": 8,
-          "question_type": "single"
+          "question_type": "single",
+          "category_header": "辨识度等级",
+          "category_labels": [
+            "优秀",
+            "良好",
+            "一般",
+            "较差"
+          ]
         },
         {
           "source_question_number": 12,
@@ -150,7 +204,14 @@
           "dimension_name": "用药便捷与基础体验分析",
           "analysis_title": "药品有效期满意度（题目12）",
           "excel_row": 9,
-          "question_type": "single"
+          "question_type": "single",
+          "category_header": "满意度等级",
+          "category_labels": [
+            "满意",
+            "基本满意",
+            "一般",
+            "不满意"
+          ]
         },
         {
           "source_question_number": 5,
@@ -161,7 +222,14 @@
           "dimension_name": "经济与购药体验分析",
           "analysis_title": "药品价格及长期用药经济负担（题目5）",
           "excel_row": 10,
-          "question_type": "single"
+          "question_type": "single",
+          "category_header": "经济负担等级",
+          "category_labels": [
+            "完全无压力",
+            "基本无压力",
+            "略有压力",
+            "压力大"
+          ]
         },
         {
           "source_question_number": 6,
@@ -172,7 +240,14 @@
           "dimension_name": "经济与购药体验分析",
           "analysis_title": "药品购买渠道便利性（题目6）",
           "excel_row": 11,
-          "question_type": "single"
+          "question_type": "single",
+          "category_header": "便利性等级",
+          "category_labels": [
+            "非常便利",
+            "比较便利",
+            "一般便利",
+            "不便利"
+          ]
         },
         {
           "source_question_number": 8,
@@ -183,7 +258,14 @@
           "dimension_name": "生活质量改善分析",
           "analysis_title": "用药后整体生活质量改善效果（题目8）",
           "excel_row": 12,
-          "question_type": "single"
+          "question_type": "single",
+          "category_header": "改善等级",
+          "category_labels": [
+            "十分显著",
+            "较为明显",
+            "无改善",
+            "负面影响"
+          ]
         },
         {
           "source_question_number": 9,
@@ -194,7 +276,14 @@
           "dimension_name": "品牌认可度分析",
           "analysis_title": "品牌信任度（题目9）",
           "excel_row": 13,
-          "question_type": "single"
+          "question_type": "single",
+          "category_header": "信任度等级",
+          "category_labels": [
+            "高度信任",
+            "较为信任",
+            "一般信任",
+            "不了解"
+          ]
         }
       ]
     },
@@ -207,6 +296,7 @@
         {
           "dimension_id": "（一）",
           "dimension_name": "品牌初始认知途径",
+          "intro": "本维度围绕患者对厄贝沙坦氢氯噻嗪片的品牌信息获取源头展开分析，包含初始了解途径与人际推荐情况。通过相关题目数据，可清晰呈现患者品牌认知的起点构成，判断专业渠道、人际传播在品牌触达中的作用，反映品牌初期渗透的核心路径与传播效率。",
           "question_refs": [
             "q01",
             "q02"
@@ -215,6 +305,7 @@
         {
           "dimension_id": "（二）",
           "dimension_name": "媒介宣传触达",
+          "intro": "本维度聚焦各类宣传媒介对患者的品牌触达效果，涵盖药店陈列、健康科普、社交媒体及宣传材料等场景。结合调研数据，能够评估不同媒介的品牌曝光力度与信息传递效果，识别高效宣传渠道，为优化媒介投放策略提供依据。",
           "question_refs": [
             "q03",
             "q04",
@@ -225,6 +316,7 @@
         {
           "dimension_id": "（三）",
           "dimension_name": "品牌信息认知",
+          "intro": "本维度针对患者对品牌核心信息的掌握程度展开分析，包含品牌厂家数量与产地属性认知。通过调研数据，可判断患者对品牌生产主体、进口国产区分的了解深度，直观体现品牌信息在患者群体中的普及度与传播完整性。",
           "question_refs": [
             "q07",
             "q08"
@@ -233,6 +325,7 @@
         {
           "dimension_id": "（四）",
           "dimension_name": "品牌形象记忆",
+          "intro": "本维度针对患者对品牌核心信息的掌握程度展开分析，包含品牌厂家数量与产地属性认知。通过调研数据，可判断患者对品牌生产主体、进口国产区分的了解深度，直观体现品牌信息在患者群体中的普及度与传播完整性。",
           "question_refs": [
             "q09",
             "q10"
@@ -241,6 +334,7 @@
         {
           "dimension_id": "（五）",
           "dimension_name": "购买决策行为",
+          "intro": "本维度聚焦多品牌可选场景下患者的实际选购倾向，分析品牌熟悉度、店员建议、价格因素等对最终选择的影响，明确患者购药决策逻辑，为终端动销与品牌转化策略制定提供现实支撑。",
           "question_refs": [
             "q11"
           ]
@@ -273,7 +367,7 @@
           "source_question_number": 2,
           "question_ref": "q03",
           "display_number": 3,
-          "question_text": "您是否在药店看到过厄贝沙坦氢氯噻嗪片的不同品牌陈列？",
+          "question_text": "您是否在药店看到过厄贝沙坦氢氯噻嗪片的不同品牌陈列？​",
           "dimension_id": "（二）",
           "dimension_name": "媒介宣传触达",
           "analysis_title": "药店品牌陈列情况（题目2）",
@@ -317,7 +411,7 @@
           "source_question_number": 5,
           "question_ref": "q07",
           "display_number": 7,
-          "question_text": "你知道厄贝沙坦氢氯噻嗪片有几个品牌厂家？",
+          "question_text": "你知道厄贝沙坦氢氯噻嗪片有几个品牌厂家？​",
           "dimension_id": "（三）",
           "dimension_name": "品牌信息认知",
           "analysis_title": "品牌厂家认知程度（题目5）",
@@ -328,7 +422,7 @@
           "source_question_number": 9,
           "question_ref": "q08",
           "display_number": 8,
-          "question_text": "您知道厄贝沙坦氢氯噻嗪片的品牌有进口与国产之分吗？",
+          "question_text": "您知道厄贝沙坦氢氯噻嗪片的品牌有进口与国产之分吗？​",
           "dimension_id": "（三）",
           "dimension_name": "品牌信息认知",
           "analysis_title": "品牌产地认知（题目9）",
@@ -339,7 +433,7 @@
           "source_question_number": 6,
           "question_ref": "q09",
           "display_number": 9,
-          "question_text": "您对厄贝沙坦氢氯噻嗪片某一品牌的包装设计印象如何？",
+          "question_text": "您对厄贝沙坦氢氯噻嗪片某一品牌的包装设计印象如何？​",
           "dimension_id": "（四）",
           "dimension_name": "品牌形象记忆",
           "analysis_title": "品牌包装印象（题目6）",
@@ -361,7 +455,7 @@
           "source_question_number": 11,
           "question_ref": "q11",
           "display_number": 11,
-          "question_text": "如果药店有多个品牌的厄贝沙坦氢氯噻嗪片，您会如何选择？",
+          "question_text": "如果药店有多个品牌的厄贝沙坦氢氯噻嗪片，您会如何选择？​",
           "dimension_id": "（五）",
           "dimension_name": "购买决策行为",
           "analysis_title": "多品牌选择偏好（题目11）",
@@ -379,6 +473,7 @@
         {
           "dimension_id": "（一）",
           "dimension_name": "价格对购买决策的影响",
+          "intro": "本章节围绕价格在患者购药决策中的作用展开分析，重点探究价格影响程度、患者对计价口径的偏好，以及医保报销差异带来的选择倾向。通过多维度研判，清晰刻画患者价格敏感特征与决策逻辑，为定价及医保策略制定提供依据。",
           "question_refs": [
             "q01",
             "q02",
@@ -388,6 +483,7 @@
         {
           "dimension_id": "（二）",
           "dimension_name": "购药渠道",
+          "intro": "本章节聚焦患者实际购药途径，分析线下药店、医院药房、线上平台等不同渠道的选择占比与分布特征。结合患者渠道偏好，揭示各类购药场景的优势与差异，为企业优化渠道布局、提升终端触达效率提供数据参考。",
           "question_refs": [
             "q04"
           ]
@@ -395,6 +491,7 @@
         {
           "dimension_id": "（三）",
           "dimension_name": "价格感知与比较",
+          "intro": "本章节从患者主观价格认知出发，分析其对产品价格水平的定位判断，并结合加量规格、厂家价差、便携包装等产品优化场景，研判患者对性价比与实用性的综合态度，为产品规格及包装策略提供方向。",
           "question_refs": [
             "q05",
             "q06",
@@ -405,6 +502,7 @@
         {
           "dimension_id": "（四）",
           "dimension_name": "长期用药负担",
+          "intro": "本章节立足于高血压慢病长期治疗场景，分析药品价格对患者长期用药经济负担的影响程度，了解患者实际承受能力与压力感知，为企业制定兼顾患者可及性与市场可持续性的价格策略提供现实依据。",
           "question_refs": [
             "q09"
           ]
@@ -412,6 +510,7 @@
         {
           "dimension_id": "（五）",
           "dimension_name": "价格与额外服务的权衡",
+          "intro": "本章节探讨患者在纯低价产品与含用药咨询服务的略高价产品之间的选择倾向，分析价格因素与专业服务的权重关系，挖掘增值服务对购买决策的提升作用，为产品服务化升级提供参考思路。",
           "question_refs": [
             "q10"
           ]
@@ -422,7 +521,7 @@
           "source_question_number": 1,
           "question_ref": "q01",
           "display_number": 1,
-          "question_text": "您购买厄贝沙坦氢氯噻嗪片时，价格对您的决策影响程度如何",
+          "question_text": "您购买厄贝沙坦氢氯噻嗪片时，价格对您的决策影响程度如何​",
           "dimension_id": "（一）",
           "dimension_name": "价格对购买决策的影响",
           "analysis_title": "价格对决策的影响程度分析（题目1）",
@@ -433,7 +532,7 @@
           "source_question_number": 2,
           "question_ref": "q02",
           "display_number": 2,
-          "question_text": "购买厄贝沙坦氢氯噻嗪片时，您更关注单盒价格还是单剂量价格？",
+          "question_text": "购买厄贝沙坦氢氯噻嗪片时，您更关注单盒价格还是单剂量价格？​",
           "dimension_id": "（一）",
           "dimension_name": "价格对购买决策的影响",
           "analysis_title": "单盒/单剂量价格关注情况分析（题目2）",
@@ -444,7 +543,7 @@
           "source_question_number": 3,
           "question_ref": "q03",
           "display_number": 3,
-          "question_text": "若该药品推出医保报销比例更高的版本（价格略高），您是否愿意选择？",
+          "question_text": "若该药品推出医保报销比例更高的版本（价格略高），您是否愿意选择？​",
           "dimension_id": "（一）",
           "dimension_name": "价格对购买决策的影响",
           "analysis_title": "医保报销更高版本选购意愿分析（题目3）",
@@ -455,7 +554,7 @@
           "source_question_number": 4,
           "question_ref": "q04",
           "display_number": 4,
-          "question_text": "您购买该药品的主要渠道是？",
+          "question_text": "您购买该药品的主要渠道是？​",
           "dimension_id": "（二）",
           "dimension_name": "购药渠道",
           "analysis_title": "主要购买渠道分析（题目4）",
@@ -466,7 +565,7 @@
           "source_question_number": 5,
           "question_ref": "q05",
           "display_number": 5,
-          "question_text": "您认为该药品的价格在同类降压药中处于什么水平？",
+          "question_text": "您认为该药品的价格在同类降压药中处于什么水平？​",
           "dimension_id": "（三）",
           "dimension_name": "价格感知与比较",
           "analysis_title": "同类药价格水平判断分析（题目5）",
@@ -488,7 +587,7 @@
           "source_question_number": 7,
           "question_ref": "q07",
           "display_number": 7,
-          "question_text": "购买该药品时，您是否会关注不同厂家生产的同款药品价格差异？",
+          "question_text": "购买该药品时，您是否会关注不同厂家生产的同款药品价格差异？​",
           "dimension_id": "（三）",
           "dimension_name": "价格感知与比较",
           "analysis_title": "不同厂家价格差异关注度分析（题目7）",
@@ -499,7 +598,7 @@
           "source_question_number": 8,
           "question_ref": "q08",
           "display_number": 8,
-          "question_text": "要是厄贝沙坦氢氯噻嗪片价格不变，但包装换成更便携的小包装，您愿意买吗？",
+          "question_text": "要是厄贝沙坦氢氯噻嗪片价格不变，但包装换成更便携的小包装，您愿意买吗？​",
           "dimension_id": "（三）",
           "dimension_name": "价格感知与比较",
           "analysis_title": "便携包装购买意愿分析（题目8）",
@@ -510,7 +609,7 @@
           "source_question_number": 9,
           "question_ref": "q09",
           "display_number": 9,
-          "question_text": "您认为该药品的价格对您的长期用药负担影响如何？",
+          "question_text": "您认为该药品的价格对您的长期用药负担影响如何？​",
           "dimension_id": "（四）",
           "dimension_name": "长期用药负担",
           "analysis_title": "价格对长期用药的影响分析（题目9）",
@@ -521,7 +620,7 @@
           "source_question_number": 10,
           "question_ref": "q10",
           "display_number": 10,
-          "question_text": "若有两个版本的厄贝沙坦氢氯噻嗪片，一个价格低但无额外服务，一个价格略高但能免费咨询用药问题，您选哪个？",
+          "question_text": "若有两个版本的厄贝沙坦氢氯噻嗪片，一个价格低但无额外服务，一个价格略高但能免费咨询用药问题，您选哪个？​",
           "dimension_id": "（五）",
           "dimension_name": "价格与额外服务的权衡",
           "analysis_title": "价格与咨询服务选择分析（题目10）",
@@ -539,6 +638,7 @@
         {
           "dimension_id": "（一）",
           "dimension_name": "用药基础",
+          "intro": "本维度聚焦患者选用厄贝沙坦氢氯噻嗪片的原发病因分布，区分单纯高血压、合并基础病、心衰及其他四类人群，清晰划分药物核心适用场景，能够直观反映该复方制剂在不同高血压分型患者中的使用占比，为后续针对性分层开展用药管理提供基础人群画像支撑。",
           "question_refs": [
             "q01"
           ]
@@ -546,6 +646,7 @@
         {
           "dimension_id": "（二）",
           "dimension_name": "用药认知与知识获取",
+          "intro": "本维度从药物原理认知、用药信息获取渠道、健康宣教参与现状三方面综合研判患者知识储备水平，整体反映患者对长期控压核心逻辑的掌握程度，同时明确专业科普、线下讲座的覆盖短板，定位认知不足、信息获取渠道杂乱等关键风险点。",
           "question_refs": [
             "q02",
             "q03",
@@ -555,6 +656,7 @@
         {
           "dimension_id": "（三）",
           "dimension_name": "用药行为与依从性",
+          "intro": "本维度围绕血压监测、饮食管控、自主调药、服药提醒、联合用药五大实际行为展开分析，完整还原患者日常服药配套执行习惯，精准梳理出监测不规律、擅自改量、漏服风险高、随意联用保健品等影响血压稳定的突出依从性问题。",
           "question_refs": [
             "q05",
             "q06",
@@ -566,6 +668,7 @@
         {
           "dimension_id": "（四）",
           "dimension_name": "依从性提升需求",
+          "intro": "本维度汇总患者认可的依从性改善路径，对比医护随访、家庭监督、自主学习、简化给药方案四类方式的需求占比，精准捕捉患者最迫切的优化诉求，为临床制定可落地、贴合患者真实意愿的长期用药干预方案提供需求依据。",
           "question_refs": [
             "q10"
           ]
@@ -693,6 +796,7 @@
         {
           "dimension_id": "（一）",
           "dimension_name": "核心疗效分析",
+          "intro": "血压控制效果是评估降压药物临床价值的核心指标。本维度围绕患者服用厄贝沙坦氢氯噻嗪片后的血压控制情况展开分析，通过整体分布特征，直观反映该药物在真实临床场景中的降压实效，为判断其临床应用价值提供基础依据。",
           "question_refs": [
             "q01"
           ]
@@ -700,6 +804,7 @@
         {
           "dimension_id": "（二）",
           "dimension_name": "安全性评价",
+          "intro": "用药安全性直接关系患者治疗依从性与长期预后。本章节重点针对头晕头痛、口渴多尿两类常见不良反应的发生频率与耐受程度进行统计分析，客观呈现药物在上海患者群体中的安全表现，识别潜在不适风险。",
           "question_refs": [
             "q02",
             "q03"
@@ -708,6 +813,7 @@
         {
           "dimension_id": "（三）",
           "dimension_name": "用药便利性分析",
+          "intro": "用药便利性是影响长期治疗持续性的重要因素。本维度从购药渠道、价格负担、剂量依从性、服药频率满意度及包装便利性多方面综合评估，全面反映患者在日常获取、使用药品过程中的便捷程度与实际体验。",
           "question_refs": [
             "q04",
             "q05",
@@ -718,6 +824,7 @@
         {
           "dimension_id": "（四）",
           "dimension_name": "联合用药规范性及安全性认知分析",
+          "intro": "高血压患者常存在联合用药情况，用药安全认知尤为关键。本维度分析患者联用其他药物的普遍现状，以及对药物相互作用的咨询与知晓情况，揭示联合用药环节的规范程度与安全风险意识。",
           "question_refs": [
             "q08",
             "q09"
@@ -726,6 +833,7 @@
         {
           "dimension_id": "（五）",
           "dimension_name": "用药保障与监测管理分析",
+          "intro": "稳定的药品供应与规律血压监测是慢病管理的重要支撑。本章节聚焦药品市场供应保障情况，同时分析患者日常血压监测行为与频率，反映患者自我管理水平及区域药品供应保障能力。",
           "question_refs": [
             "q10",
             "q11"
@@ -734,6 +842,7 @@
         {
           "dimension_id": "（六）",
           "dimension_name": "服务指导评价",
+          "intro": "清晰的药品信息与专业的用药指导是合理用药的重要保障。本维度围绕药品说明书信息清晰度、临床用药指导的详细准确度展开评价，反映患者对药学服务的满意度及现有指导服务的完善程度。",
           "question_refs": [
             "q12",
             "q13",
@@ -907,6 +1016,7 @@
         {
           "dimension_id": "（一）",
           "dimension_name": "患者用药基本情况分析",
+          "intro": "为精准勾勒补中益气口服液目标用户画像，本次从用药周期、适应症诉求、产品获知渠道三大维度开展数据分析，厘清患者用药缘由与消费需求，为后续剂型体验、临床疗效等模块的深度研究铺垫人群数据支撑。",
           "question_refs": [
             "q01",
             "q02",
@@ -916,6 +1026,7 @@
         {
           "dimension_id": "（二）",
           "dimension_name": "产品体验评价分析",
+          "intro": "产品服用感受直接左右患者用药依从性与长期续用意愿。本次从口味接纳程度、口服液剂型实用优势两大维度开展用户调研，客观收集患者对于产品口感、服药操作、外出携带等维度的真实反馈，梳理产品使用层面现存优势，同时发掘可优化改进方向。",
           "question_refs": [
             "q04",
             "q05"
@@ -924,6 +1035,7 @@
         {
           "dimension_id": "（三）",
           "dimension_name": "服用效果反馈分析",
+          "intro": "疗效是消费者选用中成药的首要决策因素。本次调研围绕产品核心适应症体倦乏力的改善效果展开测评，同步调研长期用药的疗效稳定表现，从患者实际使用视角量化产品调理成效，为产品临床疗效论证提供真实的数据支撑。",
           "question_refs": [
             "q06",
             "q07"
@@ -932,6 +1044,7 @@
         {
           "dimension_id": "（四）",
           "dimension_name": "药品安全性与温和性分析",
+          "intro": "用药安全性是患者选购药品的关键考量因素。本章节从不良反应发生情况和同类制剂药性温和度对比两个维度开展调研分析，综合研判补中益气口服液的安全属性，客观体现患者对产品耐受程度与不良反应的实际感受。",
           "question_refs": [
             "q08",
             "q09"
@@ -940,6 +1053,7 @@
         {
           "dimension_id": "（五）",
           "dimension_name": "用药指导评价与需求分析",
+          "intro": "科学规范用药有赖于完善的用药指引与专业药学服务支撑。本板块围绕药品说明书可读性、患者用药指导需求开展调研，摸清患者自主用药时的信息理解现状与配套服务诉求，为优化用药宣教、升级专业化用药服务提供改进依据。",
           "question_refs": [
             "q10",
             "q11"
@@ -948,6 +1062,7 @@
         {
           "dimension_id": "（六）",
           "dimension_name": "推荐意愿与改进建议分析",
+          "intro": "用户推荐意愿与优化建议是研判产品市场潜力的关键依据。本章节依托患者复购推荐意向测算用户忠实度，汇总消费者针对包装、起效时效、产品规格、售价等维度的改良诉求，锁定产品优化侧重点，为后续产品升级迭代及市场营销方案优化提供数据支撑。",
           "question_refs": [
             "q12",
             "q13"
@@ -1109,6 +1224,7 @@
         {
           "dimension_id": "（一）",
           "dimension_name": "用药需求与适应症分析",
+          "intro": "用药需求与适应症是判断产品核心应用场景的重要依据。本章节围绕患者服用补中益气口服液的具体症状与用药原因，分析各类适应症的分布特征，明确产品的核心适用人群与真实需求，为后续精准市场定位和推广方向提供基础支撑。",
           "question_refs": [
             "q01"
           ]
@@ -1116,6 +1232,7 @@
         {
           "dimension_id": "（二）",
           "dimension_name": "购药渠道分析",
+          "intro": "购药渠道能够直观体现患者的药品获取习惯，对企业渠道规划具有重要指导意义。本章节通过统计患者的主要购药途径，分析处方、药店、自主购买及口碑推荐等渠道结构，为企业优化渠道布局、提升终端覆盖效率提供数据参考。",
           "question_refs": [
             "q02"
           ]
@@ -1123,6 +1240,7 @@
         {
           "dimension_id": "（三）",
           "dimension_name": "用药行为与依从性分析",
+          "intro": "用药行为与依从性直接关系到药效发挥与用药安全。本章节从用药时长、剂量依从性两个角度，分析患者实际用药规律与规范程度，识别影响合理用药的关键问题，为开展科学用药指导、提高临床疗效提供参考。",
           "question_refs": [
             "q03",
             "q04"
@@ -1131,6 +1249,7 @@
         {
           "dimension_id": "（四）",
           "dimension_name": "用药体验分析",
+          "intro": "用药体验是影响患者满意度与长期使用意愿的重要因素。本章节从口味接受度、用药安全性、包装使用便利性三个方面，全面评价患者使用感受，总结产品在体验层面的优势与可改进点，为产品优化升级提供方向。",
           "question_refs": [
             "q05",
             "q06",
@@ -1140,6 +1259,7 @@
         {
           "dimension_id": "（五）",
           "dimension_name": "疗效感知与产品评价分析",
+          "intro": "疗效感知与综合评价是产品核心竞争力的直观反映。本章节结合症状改善效果、优化建议、联合调理方式及同类产品对比等内容，系统评估患者对产品疗效的认可程度，为产品竞争力提升与市场策略调整提供依据。",
           "question_refs": [
             "q08",
             "q09",
@@ -1283,7 +1403,561 @@
           "question_type": "single"
         }
       ]
+    },
+    {
+      "theme": "补中益气口服液的价格敏感度调研-患者",
+      "theme_raw": "补中益气口服液的价格敏感度调研-患者",
+      "brand": "延诺林",
+      "product": "补中益气口服液",
+      "dimensions": [
+        {
+          "dimension_id": "（一）",
+          "dimension_name": "购药原因分析",
+          "intro": "本维度聚焦患者补中益气口服液的购药核心需求开展系统性归因分析，以疾病治疗性用药、亚健康状态日常调理、医师临床处方引导、社会关系网络口碑传播为四大核心观测维度，对患者购药动机进行多维度解构，旨在为精准识别患者初始用药诉求、锚定需求底层逻辑提供扎实的实证分析基础。",
+          "question_refs": [
+            "q01"
+          ]
+        },
+        {
+          "dimension_id": "（二）",
+          "dimension_name": "购药行为分析",
+          "intro": "本维度围绕患者的实际购药全链路展开调研，覆盖购药渠道选择、复购频次规律、医保报销使用三大核心模块，完整还原患者真实购药场景与支付行为特征，为后续精准把握用户购药习惯、针对性优化全渠道布局策略提供扎实的数据支撑。",
+          "question_refs": [
+            "q02",
+            "q03",
+            "q04"
+          ]
+        },
+        {
+          "dimension_id": "（三）",
+          "dimension_name": "价格敏感度分析",
+          "intro": "本维度将从不同用药场景下患者的价格接受阈值与消费决策逻辑切入，围绕“不受价格干扰坚持购药、不因价格因素放弃用药”两类行为，以及长期持续用药场景下价格对选择的影响展开调研，精准描摹出患者群体的价格敏感分层特征与实际可承受的价格区间边界。",
+          "question_refs": [
+            "q05",
+            "q06",
+            "q07"
+          ]
+        },
+        {
+          "dimension_id": "（四）",
+          "dimension_name": "品牌决策分析",
+          "intro": "本维度以患者的品牌忠诚度、对产品的关注要素以及在医生推荐情境下的抉择偏好为切入点，深入剖析品牌影响力、治疗效果、价格水平等因素在患者购药决策过程中所起到的作用，从而为品牌的运营策略制定以及产品的市场定位提供有价值的参考依据。",
+          "question_refs": [
+            "q08",
+            "q09",
+            "q10"
+          ]
+        },
+        {
+          "dimension_id": "（五）",
+          "dimension_name": "支付意愿分析",
+          "intro": "本维度着重探究患者对于为补中益气口服液支付溢价的意愿，以及背后的驱动因素。从价格、品牌、服务等多个维度，剖析患者的支付意愿，为科学制定定价策略、合理评估溢价空间提供有力依据。",
+          "question_refs": [
+            "q11",
+            "q12"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "source_question_number": 1,
+          "question_ref": "q01",
+          "display_number": 1,
+          "question_text": "您购买补中益气口服液的核心需求是？",
+          "dimension_id": "（一）",
+          "dimension_name": "购药原因分析",
+          "analysis_title": "购药核心需求分析（题目1）",
+          "excel_row": 84,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 2,
+          "question_ref": "q02",
+          "display_number": 2,
+          "question_text": "您通常在哪里购买“补中益气口服液”？",
+          "dimension_id": "（二）",
+          "dimension_name": "购药行为分析",
+          "analysis_title": "购药渠道分析（题目2）",
+          "excel_row": 85,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 3,
+          "question_ref": "q03",
+          "display_number": 3,
+          "question_text": "您购买“补中益气口服液”的频率是？",
+          "dimension_id": "（二）",
+          "dimension_name": "购药行为分析",
+          "analysis_title": "购药频率分析（题目3）",
+          "excel_row": 86,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 4,
+          "question_ref": "q04",
+          "display_number": 4,
+          "question_text": "您是否可以使用医保个人账户或医保报销购买此药品？",
+          "dimension_id": "（二）",
+          "dimension_name": "购药行为分析",
+          "analysis_title": "医保购药情况分析（题目4）",
+          "excel_row": 87,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 5,
+          "question_ref": "q05",
+          "display_number": 5,
+          "question_text": "在什么情况下，您最可能忽略价格因素而坚持购买“补中益气口服液”？",
+          "dimension_id": "（三）",
+          "dimension_name": "价格敏感度分析",
+          "analysis_title": "忽略价格购药的情况分析（题目5）",
+          "excel_row": 88,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 6,
+          "question_ref": "q06",
+          "display_number": 6,
+          "question_text": "在什么情况下，您最不可能因为“补中益气口服液”的价格而放弃购买或更换品牌？",
+          "dimension_id": "（三）",
+          "dimension_name": "价格敏感度分析",
+          "analysis_title": "不因价格弃药的情况分析（题目6）",
+          "excel_row": 89,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 12,
+          "question_ref": "q07",
+          "display_number": 7,
+          "question_text": "当你需要长期服用该药品时，价格因素对购买决策的影响会如何变化？",
+          "dimension_id": "（三）",
+          "dimension_name": "价格敏感度分析",
+          "analysis_title": "长期服用的价格影响分析（题目12）",
+          "excel_row": 90,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 7,
+          "question_ref": "q08",
+          "display_number": 8,
+          "question_text": "对于购买“补中益气口服液”，下列哪种描述最符合您的情况？",
+          "dimension_id": "（四）",
+          "dimension_name": "品牌决策分析",
+          "analysis_title": "品牌忠诚度与价格考量分析（题目7）",
+          "excel_row": 91,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 8,
+          "question_ref": "q09",
+          "display_number": 9,
+          "question_text": "对于“补中益气口服液”，您更看重以下哪一点？",
+          "dimension_id": "（四）",
+          "dimension_name": "品牌决策分析",
+          "analysis_title": "看重的产品因素分析（题目8）",
+          "excel_row": 92,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 9,
+          "question_ref": "q10",
+          "display_number": 10,
+          "question_text": "若医生明确推荐你使用该药品，但它比同类替代药品贵，你会如何选择？",
+          "dimension_id": "（四）",
+          "dimension_name": "品牌决策分析",
+          "analysis_title": "医生推荐下的选择分析（题目9）",
+          "excel_row": 93,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 10,
+          "question_ref": "q11",
+          "display_number": 11,
+          "question_text": "您是否愿意为补中益气口服液支付溢价（如品牌、包装、服务等）？",
+          "dimension_id": "（五）",
+          "dimension_name": "支付意愿分析",
+          "analysis_title": "溢价支付意愿分析（题目10）",
+          "excel_row": 94,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 11,
+          "question_ref": "q12",
+          "display_number": 12,
+          "question_text": "除了价格，下列哪个因素最能促使您支付更高的费用购买“补中益气口服液”？",
+          "dimension_id": "（五）",
+          "dimension_name": "支付意愿分析",
+          "analysis_title": "加价购药驱动因素分析（题目11）",
+          "excel_row": 95,
+          "question_type": "single"
+        }
+      ]
+    },
+    {
+      "theme": "厄贝沙坦氢氯噻嗪片对特定疾病领域的调研（原发性高血压）-患者",
+      "theme_raw": "厄贝沙坦氢氯噻嗪片对特定疾病领域的调研（原发性高血压）-患者",
+      "brand": "欣宝维乐",
+      "product": "厄贝沙坦氢氯噻嗪片",
+      "dimensions": [
+        {
+          "dimension_id": "（一）",
+          "dimension_name": "患者病情基础情况",
+          "intro": "患病时长是评估高血压病程进展与治疗难度的重要基础，不同病程阶段患者的病情特点、靶器官损害风险及用药需求存在明显差异。通过调研患者确诊时长分布，可清晰掌握受访人群的病程结构，为后续分析用药适配性与疗效差异提供基础病情依据。",
+          "question_refs": [
+            "q01"
+          ]
+        },
+        {
+          "dimension_id": "（二）",
+          "dimension_name": "用药初衷缘由",
+          "intro": "临床用药选择直接反映诊疗逻辑与患者决策路径，明确患者起始服用厄贝沙坦氢氯噻嗪片的原因，有助于理解药物在临床中的定位与适用场景。本维度聚焦用药启动动因，可客观呈现医生推荐、方案调整及患者自主选择等不同场景下的用药分布特征。",
+          "question_refs": [
+            "q02"
+          ]
+        },
+        {
+          "dimension_id": "（三）",
+          "dimension_name": "用药行为规范",
+          "intro": "服药规律与否直接影响降压疗效与血压稳定性，是高血压长期管理的核心环节。擅自停药、频繁漏服易导致血压波动，增加并发症风险。本维度围绕患者服药依从性展开分析，可真实反映日常用药执行情况，识别不规范用药行为及潜在影响因素。",
+          "question_refs": [
+            "q03"
+          ]
+        },
+        {
+          "dimension_id": "（四）",
+          "dimension_name": "用药效果反馈",
+          "intro": "疗效与安全性是评价降压药物的核心指标，本维度整合血压控制、症状改善及不良反应情况，全面评估药物临床价值。通过分析血压达标情况、症状缓解程度与不适发生率，可客观验证厄贝沙坦氢氯噻嗪片在真实世界中的控压效果与安全表现。",
+          "question_refs": [
+            "q04",
+            "q05",
+            "q06"
+          ]
+        },
+        {
+          "dimension_id": "（五）",
+          "dimension_name": "健康生活影响",
+          "intro": "高血压管理需药物与生活方式协同推进，饮食配合、生活质量变化是衡量综合管理成效的重要维度。血压达标后患者体力、精神与睡眠的改善，以及低盐饮食执行情况，可直观反映治疗对患者日常健康状态的积极作用与生活管理配合度。",
+          "question_refs": [
+            "q07",
+            "q08"
+          ]
+        },
+        {
+          "dimension_id": "（六）",
+          "dimension_name": "就医诉求与建议",
+          "intro": "医患沟通与患者期望是优化慢病管理、提升用药体验的关键切入点。本维度聚焦患者对医生支持的需求、用药反馈行为及药品改进期待，可精准捕捉临床服务短板与患者核心诉求，为优化诊疗服务、完善药品特性提供现实参考。",
+          "question_refs": [
+            "q09",
+            "q10",
+            "q11"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "source_question_number": 1,
+          "question_ref": "q01",
+          "display_number": 1,
+          "question_text": "您确诊原发性高血压的时间大概是？",
+          "dimension_id": "（一）",
+          "dimension_name": "患者病情基础情况",
+          "analysis_title": "高血压确诊时长分析（题目1）",
+          "excel_row": 96,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 2,
+          "question_ref": "q02",
+          "display_number": 2,
+          "question_text": "您开始服用厄贝沙坦氢氯噻嗪片的原因是？",
+          "dimension_id": "（二）",
+          "dimension_name": "用药初衷缘由",
+          "analysis_title": "用药原因分析（题目2）",
+          "excel_row": 97,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 3,
+          "question_ref": "q03",
+          "display_number": 3,
+          "question_text": "您是否规律服用厄贝沙坦氢氯噻嗪片（未擅自停药、漏服）？",
+          "dimension_id": "（三）",
+          "dimension_name": "用药行为规范",
+          "analysis_title": "服药规律程度分析（题目3）",
+          "excel_row": 98,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 4,
+          "question_ref": "q04",
+          "display_number": 4,
+          "question_text": "服用厄贝沙坦氢氯噻嗪片后，您的血压控制情况整体如何？",
+          "dimension_id": "（四）",
+          "dimension_name": "用药效果反馈",
+          "analysis_title": "血压控制状况分析（题目4）",
+          "excel_row": 99,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 5,
+          "question_ref": "q05",
+          "display_number": 5,
+          "question_text": "与服用该药物前相比，您的头晕、头痛等高血压相关症状变化是？",
+          "dimension_id": "（四）",
+          "dimension_name": "用药效果反馈",
+          "analysis_title": "相关症状改善分析（题目5）",
+          "excel_row": 100,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 6,
+          "question_ref": "q06",
+          "display_number": 6,
+          "question_text": "在服用厄贝沙坦氢氯噻嗪片治疗原发性高血压过程中，您是否出现过以下可能与药物相关的不适症状？",
+          "dimension_id": "（四）",
+          "dimension_name": "用药效果反馈",
+          "analysis_title": "用药不适情况分析（题目6）",
+          "excel_row": 101,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 7,
+          "question_ref": "q07",
+          "display_number": 7,
+          "question_text": "血压得到控制后，您感觉自己的整体生活质量（如精神状态、体力、睡眠等）有何变化？",
+          "dimension_id": "（五）",
+          "dimension_name": "健康生活影响",
+          "analysis_title": "生活质量变化分析（题目7）",
+          "excel_row": 102,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 8,
+          "question_ref": "q08",
+          "display_number": 8,
+          "question_text": "在用厄贝沙坦氢氯噻嗪片治疗原发性高血压过程中，饮食方面（如限盐），您目前的配合情况是？",
+          "dimension_id": "（五）",
+          "dimension_name": "健康生活影响",
+          "analysis_title": "饮食配合情况分析（题目8）",
+          "excel_row": 103,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 9,
+          "question_ref": "q09",
+          "display_number": 9,
+          "question_text": "您在服用厄贝沙坦氢氯噻嗪片期间，最希望得到医生哪些方面的支持？",
+          "dimension_id": "（六）",
+          "dimension_name": "就医诉求与建议",
+          "analysis_title": "医生支持需求分析（题目9）",
+          "excel_row": 104,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 10,
+          "question_ref": "q10",
+          "display_number": 10,
+          "question_text": "你是否会主动向医生反馈用药后的感受（包括疗效和不良反应）？",
+          "dimension_id": "（六）",
+          "dimension_name": "就医诉求与建议",
+          "analysis_title": "用药感受反馈行为分析（题目10）",
+          "excel_row": 105,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 11,
+          "question_ref": "q11",
+          "display_number": 11,
+          "question_text": "您认为厄贝沙坦氢氯噻嗪片在哪个方面最需要改进？",
+          "dimension_id": "（六）",
+          "dimension_name": "就医诉求与建议",
+          "analysis_title": "药品改进诉求分析 （题目11）",
+          "excel_row": 106,
+          "question_type": "single"
+        }
+      ]
+    },
+    {
+      "theme": "厄贝沙坦氢氯噻嗪片-疾病认知水平-患者",
+      "theme_raw": "厄贝沙坦氢氯噻嗪片-疾病认知水平-患者",
+      "brand": "欣宝维乐",
+      "product": "厄贝沙坦氢氯噻嗪片",
+      "dimensions": [
+        {
+          "dimension_id": "（一）",
+          "dimension_name": "疾病发现与认知",
+          "intro": "本维度围绕高血压确诊途径与靶器官损害认知展开，可直观反映患者疾病发现时机、就医意识及对高血压远期危害的了解程度。从数据中能清晰看到患者确诊场景分布差异，同时也暴露出部分人群对高血压潜在危害认知不足，为判断基础疾病宣教效果提供依据。",
+          "question_refs": [
+            "q01",
+            "q02"
+          ]
+        },
+        {
+          "dimension_id": "（二）",
+          "dimension_name": "药物治疗认知",
+          "intro": "该维度聚焦患者对药物适应症、用药调整、复查项目及副作用咨询的认知情况，是衡量用药规范性与安全性认知的核心。数据可体现患者对复方降压药的理解程度、自主用药风险意识，以及与医护沟通的主动性，直接关联长期用药安全与血压管控效果。",
+          "question_refs": [
+            "q03",
+            "q04",
+            "q05",
+            "q06"
+          ]
+        },
+        {
+          "dimension_id": "（三）",
+          "dimension_name": "日常管理与习惯",
+          "intro": "本维度涵盖长期管理核心措施、饮食、情绪及管理困扰等内容，反映患者生活方式干预落实情况与实际管理难点。数据能揭示患者认可的关键管理手段、饮食控制侧重点，同时展现情绪影响感知与现实执行阻力，体现慢病管理知行差距。",
+          "question_refs": [
+            "q07",
+            "q08",
+            "q09",
+            "q10"
+          ]
+        },
+        {
+          "dimension_id": "（四）",
+          "dimension_name": "信息获取与决策",
+          "intro": "此维度围绕知识获取渠道与外界信息应对方式展开，体现患者健康信息来源可靠性及诊疗决策理性程度。从结果可看出患者获取疾病知识的主要途径，以及面对非专业信息时的甄别与处理能力，对优化健康宣教方式具有重要参考价值。",
+          "question_refs": [
+            "q11",
+            "q12"
+          ]
+        }
+      ],
+      "questions": [
+        {
+          "source_question_number": 1,
+          "question_ref": "q01",
+          "display_number": 1,
+          "question_text": "您最初是如何得知自己患有高血压的？",
+          "dimension_id": "（一）",
+          "dimension_name": "疾病发现与认知",
+          "analysis_title": "高血压确诊途径（题目1）",
+          "excel_row": 107,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 10,
+          "question_ref": "q02",
+          "display_number": 2,
+          "question_text": "您是否了解高血压可能对哪些身体器官造成长期损害？",
+          "dimension_id": "（一）",
+          "dimension_name": "疾病发现与认知",
+          "analysis_title": "高血压对器官损害的认知（题目10）",
+          "excel_row": 108,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 2,
+          "question_ref": "q03",
+          "display_number": 3,
+          "question_text": "厄贝沙坦氢氯噻嗪片可以治疗哪一类高血压？",
+          "dimension_id": "（二）",
+          "dimension_name": "药物治疗认知",
+          "analysis_title": "治疗高血压类型认知（题目2）",
+          "excel_row": 109,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 3,
+          "question_ref": "q04",
+          "display_number": 4,
+          "question_text": "如果血压长期控制得很好，您认为是否可以自行减量或停药？",
+          "dimension_id": "（二）",
+          "dimension_name": "药物治疗认知",
+          "analysis_title": "用药调整认知（题目3）",
+          "excel_row": 110,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 5,
+          "question_ref": "q05",
+          "display_number": 5,
+          "question_text": "在开始服用此药后，您是否了解需要定期复查哪些项目？",
+          "dimension_id": "（二）",
+          "dimension_name": "药物治疗认知",
+          "analysis_title": "用药后复查认知（题目5）",
+          "excel_row": 111,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 9,
+          "question_ref": "q06",
+          "display_number": 6,
+          "question_text": "在复诊时，您是否会询问医生长期服用厄贝沙坦氢氯噻嗪片有什么副作用？",
+          "dimension_id": "（二）",
+          "dimension_name": "药物治疗认知",
+          "analysis_title": "药物副作用咨询情况（题目9）",
+          "excel_row": 112,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 4,
+          "question_ref": "q07",
+          "display_number": 7,
+          "question_text": "您认为以下哪项是高血压长期管理中最核心的关键措施？",
+          "dimension_id": "（三）",
+          "dimension_name": "日常管理与习惯",
+          "analysis_title": "疾病长期管理关键措施 （题目4）",
+          "excel_row": 113,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 6,
+          "question_ref": "q08",
+          "display_number": 8,
+          "question_text": "在饮食方面，您认为对控制血压最重要的是？",
+          "dimension_id": "（三）",
+          "dimension_name": "日常管理与习惯",
+          "analysis_title": "饮食管理重点（题目6）",
+          "excel_row": 114,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 7,
+          "question_ref": "q09",
+          "display_number": 9,
+          "question_text": "您认为情绪压力对您的血压影响大吗？",
+          "dimension_id": "（三）",
+          "dimension_name": "日常管理与习惯",
+          "analysis_title": "情绪压力对血压的影响（题目7）",
+          "excel_row": 115,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 12,
+          "question_ref": "q10",
+          "display_number": 10,
+          "question_text": "在管理高血压的过程中，您最大的困扰或挑战是什么？",
+          "dimension_id": "（三）",
+          "dimension_name": "日常管理与习惯",
+          "analysis_title": "管理高血压的困扰（题目12）",
+          "excel_row": 116,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 8,
+          "question_ref": "q11",
+          "display_number": 11,
+          "question_text": "您获取高血压及用药知识的主要渠道是？",
+          "dimension_id": "（四）",
+          "dimension_name": "信息获取与决策",
+          "analysis_title": "疾病及用药知识获取渠道（题目8）",
+          "excel_row": 117,
+          "question_type": "single"
+        },
+        {
+          "source_question_number": 11,
+          "question_ref": "q12",
+          "display_number": 12,
+          "question_text": "当您从其他渠道（如朋友、网络）听到关于高血压治疗的“新说法”时，您会？",
+          "dimension_id": "（四）",
+          "dimension_name": "信息获取与决策",
+          "analysis_title": "治疗新说法应对方式（题目11）",
+          "excel_row": 118,
+          "question_type": "single"
+        }
+      ]
     }
-  ],
-  "$schema_notes": "question_type: \"single\"=单选(硬校验合计≈100%+人数≈total)，升级后全部82题已标注"
+  ]
 }
